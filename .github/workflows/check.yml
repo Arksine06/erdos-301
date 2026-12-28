@@ -1,0 +1,47 @@
+name: Verify bounds and substitution
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificate:
+    name: Exact certificate (${{ matrix.check }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [rational, integer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B certificate/${{ matrix.check }}.py
+  lean:
+    name: Discrete substitution (Lean)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: "lean"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Cache the required Mathlib modules
+        working-directory: lean
+        run: |
+          mapfile -t modules < <(awk '/^import / {print $2}' Closure.lean)
+          lake exe cache get "${modules[@]}"
+      - name: Check proof and axiom reports
+        working-directory: lean
+        run: python3 check.py
