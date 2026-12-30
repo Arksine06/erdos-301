@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please specify the revision and credit the upstream sampling lemma separately."
-title: "An upper density bound for sets avoiding all distinct unit-fraction decompositions"
+message: "This AI-generated candidate is unrefereed. The project was initiated by Arksine and the mathematical text was produced by OpenAI Codex. Identify the revision and credit the upstream results separately."
+title: "A Candidate Proof of the Limiting Density in Erdős Problem #301"
 type: software
-version: "0.1.0"
+version: "0.2.0-rc.1"
 authors:
   - name: "Arksine"
 repository-code: "https://github.com/Arksine06/erdos-301"
@@ -10,4 +10,5 @@ keywords:
   - "Erdős problem 301"
   - "unit fractions"
   - "extremal number theory"
-  - "rational certificates"
+  - "limiting density"
+  - "candidate proof"

@@ -1,0 +1,52 @@
+name: Check candidate manuscript and Lean fragments
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manuscript:
+    name: Candidate files and finite tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B candidate/verify.py
+      - run: python -B candidate/tests/check_interfaces.py
+      - run: python -B candidate/tests/check_rounding.py
+      - run: python -B candidate/tests/kernel-audit-check.py
+
+  fragments:
+    name: Seven Lean modules and conditional endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: "lean"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Get Mathlib modules for the candidate
+        working-directory: lean
+        run: |
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' ../candidate/lean/*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+      - name: Fresh build, axiom reports and replay from imports
+        working-directory: lean
+        run: |
+          export LEAN_BIN="$(lean --print-prefix)/bin"
+          python -B ../candidate/lean/check.py --recheck
