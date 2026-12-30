@@ -1,12 +1,29 @@
-# Erdős 301 · A conditional upper bound of 0.649517
+# Erdős #301 · Does the extremal density converge?
 
-[Proof](proof.md) · [Exact certificate](certificate/README.md) · [Lean companion](lean/README.md) · [Research homepage](https://arksine06.github.io/#unit-fractions)
+**December 30, 2026 · [Candidate proof published for review](https://github.com/Arksine06/erdos-301/releases/tag/v0.2.0-rc.1) · v0.2.0-rc.1**
 
-**Arksine · v0.1.0 · Partial result**
+[Reading guide](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/README.md) · [Full manuscript](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/book/README.md) · [Technical supplements](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/notes/README.md) · [Review and corrections](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/REVIEW.md) · [Research homepage](https://arksine06.github.io/#unit-fractions)
 
-This note assumes the [four-position case of the sampling lemma, §1](https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/transfer/sampling.md#L7-L28) by OpenAI Codex and [Cinna Davis](https://itsdavis.com/). It is an unrefereed, AI-assisted proof.
+For [Erdős Problem 301](https://www.erdosproblems.com/301), let $f(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ in which no member’s reciprocal equals the sum of the reciprocals of two or more other distinct members.
 
-For [Erdős Problem 301](https://www.erdosproblems.com/301), let $f(N)$ be the largest size of a subset of $[1,N]$ in which no member's reciprocal equals a sum of the reciprocals of two or more other distinct members. Under the stated input,
+[OpenAI Codex and Cinna Davis](https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/proof.md) identified the upper limit of $f(N)/N$ with the infimum $C_*$ of smooth-column bounds. The candidate proof proposes a matching lower bound for **every sufficiently large integer** $N$. Together these results would give
+
+```math
+\lim_{N\to\infty}\frac{f(N)}{N}=C_*.
+```
+
+> [!IMPORTANT]
+> This AI-generated manuscript awaits independent verification. Arksine initiated the project and authorized publication. OpenAI Codex agents developed the proof, wrote the manuscript and software, and conducted the internal checks. Arksine has not independently checked the proof. The [Lean results in this pre-release](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/lean/README.md) cover selected steps and a conditional limit theorem. The full conjecture remains unverified.
+
+We especially welcome scrutiny of [Proposition 57](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/book/29-arithmetic.md), which needs several estimates to hold under one sampling law. Please cite the [candidate version](https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/CITATION.cff) when discussing the proposed limit.
+
+## Earlier result · A conditional upper bound of 0.649517
+
+**[v0.1.0](https://github.com/Arksine06/erdos-301/tree/v0.1.0)** · [Proof](proof.md) · [Exact certificate](certificate/README.md) · [Lean companion](lean/README.md)
+
+The earlier note assumes the [four-position case of the sampling lemma, §1](https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/transfer/sampling.md#L7-L28) by OpenAI Codex and [Cinna Davis](https://itsdavis.com/). It is an unrefereed, AI-assisted proof.
+
+Under this hypothesis, the earlier note gives
 
 ```math
  \limsup_{N\to\infty}\frac{f(N)}N
@@ -14,7 +31,7 @@ For [Erdős Problem 301](https://www.erdosproblems.com/301), let $f(N)$ be the l
  <0.649517 .
 ```
 
-The existence of the ordinary limit and its exact value remain open here.
+The candidate proof of convergence does not rely on this numerical bound.
 
 ## What changes when the number of summands is unrestricted?
 
@@ -43,6 +60,6 @@ The second implementation uses integer ticks and counts residue classes directly
 
 Our main input is [OpenAI Codex and Cinna Davis](https://itsdavis.com/), [*Solved conjectures in combinatorics and number theory*](https://github.com/1337isnot1337/solved-conjectures), [*A sharp density formula for unit-fraction-free sets*, results/erdos-301-density, commit 43c68bf](https://github.com/1337isnot1337/solved-conjectures/tree/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density). See [§8 for antecedents and the scope of review](proof.md#8-attribution-and-review).
 
-OpenAI Codex agents developed the mathematical argument, prose, code and Lean proofs, and carried out separate mathematical and computational reviews. The two certificate checkers were implemented independently against the same specification. We make no claim of priority or human peer review. Please cite the [specific revision](CITATION.cff) and acknowledge the upstream results.
+OpenAI Codex agents developed the mathematical argument, prose, code and Lean proofs, and carried out separate mathematical and computational reviews. The two certificate checkers were implemented independently against the same specification. We make no claim of priority or human peer review. For the numerical bound, please cite [v0.1.0](CITATION.cff) and acknowledge the upstream results.
 
 Copyright © 2026 Arksine. Original text and data are available under [CC BY 4.0](LICENSE-CC-BY-4.0.md), software and workflows under [MIT](LICENSE). Third-party material retains its own terms.
