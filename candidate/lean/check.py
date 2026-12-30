@@ -26,12 +26,15 @@ def replay(d, extra):
     env = os.environ.copy()
     paths = [p / '.lake/build/lib/lean' for p in sorted(PKGS.iterdir()) if p.is_dir()]
     env['LEAN_PATH'] = os.pathsep.join(map(str, [d] + [p for p in paths if p.is_dir()]))
+    # leanchecker launches Lean from the temporary directory, outside the
+    # project tree. Give its children the same toolchain as the compiler.
+    env['ELAN_TOOLCHAIN'] = (HERE.parents[1] / 'lean/lean-toolchain').read_text().strip()
+    if BIN is not None:
+        env['PATH'] = str(BIN) + os.pathsep + env.get('PATH', '')
     def run(cmd, *args):
         exe = BIN / (cmd + ('.exe' if sys.platform == 'win32' else '')) if BIN else shutil.which(cmd)
         if not exe:
             raise RuntimeError(f"Missing {cmd}. Run under lake env or set LEAN_BIN.")
-        if BIN is None:
-            env.setdefault('ELAN_TOOLCHAIN', (HERE.parents[1] / 'lean/lean-toolchain').read_text().strip())
         res = subprocess.run([exe, *args], cwd=d, env=env, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, encoding='utf-8', errors='replace', timeout=360)
         print(res.stdout.strip(), flush=True)
